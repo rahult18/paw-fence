@@ -1,8 +1,10 @@
-# Corgi Trust Layer: design and critique
+# Paw Fence: design and critique
 
 **Pitch:** Declare the scope. Watch it. Prove what happened.
 
-A fun side project and an interview story, not a product. Mockups: `mockups.html`. No app code exists yet.
+A fun side project, not a product. Mockups: `mockups.html`.
+
+**Status:** this is the plan, not a feature list. Built so far (in `app/`): the hook, the event log, the animated dog, the fence for edit tools and Stop. Not built: Hold, the git check, the report card, the judge, the secret guard and the settings auditor.
 
 ## The idea
 
@@ -18,14 +20,14 @@ You draw a **fence** (folders and files the agent may change). A Corgi in the me
 | 4 | **"Catches secrets by any route" is false.** | The claim is gone. Gaps are listed in section 3 and in the report. |
 | 5 | **Nobody wants to draw a fence for every session.** This is the biggest usage risk. | Save one fence per project. Suggest it from the first prompt. With no saved fence, record only and never nag. |
 | 6 | **The agent could edit its own guard** (fence file, log, hooks). | Keep them in `~/.corgi/`, outside the project. Add edit deny rules for that folder and the Claude settings. Alert on any settings change. With the sandbox off, a script can still do it. |
-| 7 | **Hooks fail open.** A crashed script silently removes protection. | Your split choice: secret paths use Claude Code deny rules and the sandbox, plus a separate small path hook with `onFailure: "block"`. Everything else fails open. Closing the app does not stop the checks, only pop-ups and Hold. "Guard offline" means the app is open but the hooks are removed or failing. |
+| 7 | **Hooks fail open.** A crashed script silently removes protection. | Planned split: secret paths use Claude Code deny rules and the sandbox, plus a separate small path hook with `onFailure: "block"`. Everything else fails open. Closing the app does not stop the checks, only pop-ups and Hold. "Guard offline" means the app is open but the hooks are removed or failing. |
 | 8 | **To-do drift does not work.** To-do tools are off by default on newer models. | Signals come from paths, dependency files, diff size and git. |
 | 9 | **Edit-tool watching misses shell writes** (`sed`, generators, scripts). | Compare git state at the end of each turn. Unmatched changes are "source unknown", which also covers your own edits. Non-git folders get no disk check, and the report says so. |
 | 10 | **"55% locked down" and letter grades look precise but are not.** | Show the passing checks and the grade rule next to the number. The weights are choices, not measurements. |
 | 11 | **Pause is not a freeze.** | The popover button says "Stop at next step". A running command continues. |
 | 12 | **Fishbowl numbers are estimates** from a transcript format that is not a stable interface. | Label them. If parsing fails, show only the context percentage. |
 | 13 | **Dollar cost means little on Pro/Max.** | Limit percentages lead. Dollars are marked "est.". |
-| 14 | **Seven poses in 18 px may not be readable.** | Each pose has its own outline (ears and jaw), not only a different face. Judge the pixel view in tab 1. The dot carries urgency. If poses still blur, cut to relaxed, bark and sleepy. |
+| 14 | **Seven poses in 18 px may not be readable.** | Each pose has its own outline (ears and jaw), not only a different face. Compare them in the pixel view in tab 1 of `mockups.html`. The dot carries urgency. If poses still blur, cut to relaxed, bark and sleepy. |
 | 15 | **A cute dog that barks wrongly gets muted.** | One alert budget, and a "That was fine" button on drift alerts. |
 | 16 | **An unvalidated judge is not evidence.** | Advisory only, fully logged, and tested on labeled cases (section 4). |
 
@@ -139,18 +141,20 @@ Label real cases (the "That was fine" button collects them). Report false alarms
 | Reuse these HTML mockups | No | Yes | Yes |
 | Keychain, notifications | Direct | Plugin or Rust | Module |
 
-**Menu bar icon:** an AppKit template image may hold only black and clear. The colored dot therefore needs a separate layer over the button, with the icon left uncolored. Not tested.
+**Menu bar icon:** an AppKit template image may hold only black and clear. The colored dot is therefore a separate view over the button, with the icon left uncolored.
 
-**Choice: SwiftUI.** It is light and the app is Mac only. Pick Tauri if you would rather keep the HTML and CSS dog.
+**Built with:** Swift (AppKit) for the menu bar, with the popover in a web view. This stays native and Mac only, and keeps the HTML and CSS dog.
 
 ### How it connects to Claude Code
 
 ```
-Claude Code ──hooks──> corgi_hook.py ──append──> ~/.corgi/events.jsonl ──watch──> menu bar app
-            <─decision─            <──read──  ~/.corgi/{fences, stop flag, answers}  <──write──
+Claude Code ──hooks──> hook.py ──write──> ~/.corgi/{sessions, blocked, events.jsonl} ──poll──> menu bar app
+            <─decision─        <──read──  ~/.corgi/{fences.json, stop}               <──write──
 ```
 
 One Python script, standard library only. No server, no database. The script makes the decisions, so checks continue when the app is closed.
+
+The table lists the planned sources. `app/install.py` has the hooks in use today.
 
 | Source | Used for |
 |---|---|
@@ -163,11 +167,11 @@ Codex and Cursor adapters later: each one only has to write the same event lines
 
 ## 7. Build order
 
-Your first order was: auditor and secrets, then cost and fishbowl, then report card, then fence. You approved changing it, because that order builds the main idea last and ships the crowded part first.
+The first order was: auditor and secrets, then cost and fishbowl, then report card, then fence. It was changed because it built the main idea last and shipped the crowded part first.
 
 | Step | What you get | Estimate |
 |---|---|---|
-| 1 | Hook script, log, dog that changes pose. Test the hook behavior on your Mac. | 1 weekend |
+| 1 | Hook script, log, dog that changes pose. Test the hook behavior on a Mac. | 1 weekend |
 | 2 | Fence, bark, Hold, Stop button, git check | 1 to 2 weekends |
 | 3 | Report card, replay, JSON export | 1 weekend |
 | 4 | Judge and its tests | 1 weekend |
@@ -176,12 +180,6 @@ Your first order was: auditor and secrets, then cost and fishbowl, then report c
 
 Until step 5, add the `.env`, `~/.ssh` and `~/.aws` deny rules by hand.
 
-## 8. Names
+## 8. Name
 
-1. **Heel** (the herding command)
-2. **Fencepost**
-3. **Corgi Corral**
-4. **Herdline**
-5. **Good Boundaries**
-
-None are checked for trademarks or existing apps.
+**Paw Fence.** Not checked for trademarks or existing apps.
