@@ -1,0 +1,128 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+:root{--card:#fffdf9;--soft:#f8f0e4;--ink:#2d2320;--mute:#6d5f56;--line:#e6d9c8;--accent:#a94f08;--bad:#b3261e;--ok:#2f7d4f;--warn:#8a5b00;--sky:#d6eefb;--grass:#b9dc8e;--wood:#b98756}
+@media (prefers-color-scheme:dark){:root{--card:#241e1c;--soft:#2e2724;--ink:#f4ebe2;--mute:#bdaea2;--line:#40362f;--accent:#f5a04b;--bad:#ff8a80;--ok:#7fd29b;--warn:#f2c14e;--sky:#1f3547;--grass:#33502a;--wood:#8a6440}}
+body{margin:0;width:340px;background:var(--card);color:var(--ink);font:13px/1.5 ui-rounded,-apple-system,sans-serif;-webkit-user-select:none}
+#scene{position:relative;height:170px;overflow:hidden;background:linear-gradient(var(--sky) 64%,var(--grass) 64%)}
+#scene>svg{position:absolute;bottom:28px;left:0}
+#dog{position:absolute;bottom:2px;left:100px}
+h1{font-size:15px;margin:0;padding:12px 16px 4px}
+section{margin:0 16px;padding:12px 0;border-top:1px solid var(--line)}
+.top{display:flex;gap:8px;align-items:center}
+.mute{color:var(--mute)}
+code{font:12px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.blocked{color:var(--bad);font-weight:600}
+button{font:600 13px ui-rounded,-apple-system,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:8px 4px 0 0;cursor:pointer}
+button:active{transform:translateY(1px)}
+footer{display:flex;justify-content:space-between;padding:0 16px 12px}
+
+/* the dog moves */
+#dog svg{transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}
+.eyes{transform-origin:100px 85px;animation:blink 4s infinite}
+.tail{transform-origin:148px 166px;animation:wag .7s ease-in-out infinite}
+.working #dog{animation:patrol 7s linear infinite}
+.working #dog svg{animation:trot .36s ease-in-out infinite}
+.alert #dog svg{animation:perk 1.4s ease-in-out infinite}
+.bark #dog svg{animation:bark .45s ease-in-out infinite}
+.sleepy #dog svg{animation-duration:4.5s}
+.sleepy .eyes,.sleepy .tail{animation:none}
+@keyframes breathe{50%{transform:scale(1.03,.97)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wag{50%{transform:rotate(20deg)}}
+@keyframes patrol{0%,100%{left:4px}50%{left:200px}}
+@keyframes trot{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes perk{15%{transform:rotate(-7deg)}30%{transform:rotate(7deg)}45%{transform:none}}
+@keyframes bark{40%{transform:translateY(-14px) scale(1.06)}70%{transform:translateY(0) scale(1.08,.94)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<div id="scene">
+  <svg width="340" height="40" aria-hidden="true"><g fill="var(--wood)"><rect y="11" width="340" height="5"/><rect y="25" width="340" height="5"/><path d="M8 40V6l5-6 5 6v34zM68 40V6l5-6 5 6v34zM128 40V6l5-6 5 6v34zM188 40V6l5-6 5 6v34zM248 40V6l5-6 5 6v34zM308 40V6l5-6 5 6v34z"/></g></svg>
+  <div id="dog"></div>
+</div>
+<h1 id="title" aria-live="polite"></h1>
+<div id="list"></div>
+<footer><button data-do="moods">Show moods</button><button data-do="quit">Quit</button></footer>
+<script>
+/* Full-color Corgi. Original drawing: round head, cream blaze, green herder bandana with a fence tag. */
+function dog(pose,size){
+  const O='#ea9440',D='#c9711f',C='#fff5e6',P='#f3a79c',K='#2d2224';
+  const flat=pose==='sleepy'?28:0, tall=pose==='alert'||pose==='bark'?1.1:1;
+  const ear=`<path d="M52 82C34 46 34 10 48 9C63 9 88 34 94 54Z" fill="${O}" stroke="${D}" stroke-width="3" stroke-linejoin="round"/><path d="M57 66C47 43 45 23 52 22C62 23 77 40 82 52Z" fill="${P}"/>`;
+  const e=`<g transform="rotate(${-flat} 72 62) translate(0 ${62-62*tall}) scale(1 ${tall})">${ear}</g><g transform="rotate(${flat} 128 62) translate(200 ${62-62*tall}) scale(-1 ${tall})">${ear}</g>`;
+  const eye=x=>pose==='sleepy'?`<path d="M${x-9} 86q9 7 18 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`
+    :`<circle cx="${x}" cy="85" r="${pose==='alert'?10:8.5}" fill="${K}"/><circle cx="${x+3}" cy="81.5" r="3.2" fill="#fff"/><circle cx="${x-3}" cy="88" r="1.4" fill="#fff"/>`;
+  const mouth={
+    happy:`<path d="M91 119q9 22 18 0z" fill="${P}"/><path d="M100 110v7m-13-1q6 8 13 0q7 8 13 0" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+    bark:`<ellipse cx="100" cy="124" rx="15" ry="14" fill="${K}"/><ellipse cx="100" cy="131" rx="9" ry="6" fill="${P}"/>`,
+    sleepy:`<ellipse cx="100" cy="119" rx="5" ry="6" fill="${K}"/>`,
+    alert:`<ellipse cx="100" cy="119" rx="6" ry="5" fill="${K}"/>`
+  }[pose];
+  const extra={
+    bark:`<path d="M22 70l-14-8M20 92H4M178 70l14-8M180 92h16" stroke="${D}" stroke-width="6" stroke-linecap="round"/>`,
+    sleepy:`<g fill="var(--accent)" font-family="sans-serif" font-weight="800"><text x="160" y="48" font-size="26">z</text><text x="178" y="26" font-size="18">z</text></g>`
+  }[pose]||'';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" role="img" aria-label="Corgi, ${pose}">
+  <g class="${pose==='sleepy'?'':'tail'}"><circle cx="154" cy="162" r="15" fill="${O}"/><circle cx="162" cy="156" r="8" fill="${C}"/></g>
+  <ellipse cx="100" cy="162" rx="54" ry="34" fill="${O}"/><ellipse cx="100" cy="166" rx="31" ry="29" fill="${C}"/>
+  <ellipse cx="76" cy="190" rx="16" ry="9" fill="${C}" stroke="${D}" stroke-width="2"/><ellipse cx="124" cy="190" rx="16" ry="9" fill="${C}" stroke="${D}" stroke-width="2"/>
+  ${e}
+    <ellipse cx="100" cy="94" rx="62" ry="52" fill="${O}" stroke="${D}" stroke-width="3"/>
+    <path d="M100 43C94 60 95 74 87 86C75 100 56 102 40 98C46 131 72 145 100 145s54-14 60-47c-16 4-35 2-47-12C105 74 106 60 100 43Z" fill="${C}"/>
+    <g class="eyes">${eye(74)}${eye(126)}</g>
+    ${pose==='bark'?`<path d="M64 70l21 5M136 70l-21 5" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`:''}
+    <ellipse cx="60" cy="108" rx="9" ry="5.5" fill="${P}" opacity=".65"/><ellipse cx="140" cy="108" rx="9" ry="5.5" fill="${P}" opacity=".65"/>
+    <ellipse cx="100" cy="103" rx="11" ry="8" fill="${K}"/><ellipse cx="96" cy="100" rx="3.5" ry="2" fill="#fff" opacity=".55"/>
+    ${mouth}
+  <path d="M60 140q40 17 80 0l-40 34z" fill="#3f8f6f"/><circle cx="100" cy="161" r="8" fill="#f4c44e"/><path d="M96 165v-8m4 8v-9m4 9v-8m-10 5h12" stroke="#7a560c" stroke-width="1.6"/>
+  ${extra}</svg>`;
+}
+function sheep(s){
+  const c={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'}[s];
+  return `<svg width="58" height="42" viewBox="0 0 58 42" aria-hidden="true"><path d="M18 33v7M34 33v7" stroke="#4a3b36" stroke-width="4" stroke-linecap="round"/><g fill="#fbf7f0" stroke="#cdbfae"><circle cx="14" cy="22" r="10"/><circle cx="24" cy="15" r="11"/><circle cx="35" cy="19" r="11"/><circle cx="27" cy="26" r="12"/></g><ellipse cx="43" cy="19" rx="9" ry="10" fill="#4a3b36"/><circle cx="41" cy="17" r="1.6" fill="#fff"/><circle cx="47" cy="17" r="1.6" fill="#fff"/><circle cx="42" cy="31" r="4" fill="${c}"/></svg>`;
+}
+const $=s=>document.querySelector(s);
+// Paths and folder names are agent-controlled and this page can edit the fence: escape everything.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const send=m=>{window.webkit?.messageHandlers.corgi.postMessage(m)};
+const fit=()=>send({do:'size',h:document.body.offsetHeight});
+let mood='', last='', shown, demo=null;
+
+function show(cls,title){
+  if(cls!==mood){mood=cls;$('#scene').className=cls;$('#dog').innerHTML=dog({working:'happy',idle:'happy'}[cls]||cls,140)}
+  $('#title').textContent=title;
+}
+
+function render(sessions){
+  last=sessions;
+  if(demo) return;
+  const barking=sessions.filter(s=>s.blocked), needs=sessions.filter(s=>s.state==='needs');
+  if(barking.length) show('bark','Woof! I blocked an edit.');
+  else if(sessions.some(s=>s.broken)) show('alert','I can’t read your fences, so the fence is off.');
+  else if(needs.length) show('alert','Claude is waiting for you.');
+  else if(sessions.some(s=>s.state==='working')) show('working','On patrol.');
+  else if(sessions.length) show('idle','All quiet inside the fence.');
+  else show('sleepy','Napping. No sessions yet.');
+  const html=sessions.map(s=>`<section data-id="${esc(s.id)}" data-blocked="${esc(s.blocked||'')}">
+    <div class="top">${sheep(s.blocked?'bad':s.state==='needs'?'warn':'ok')}<div><b>${esc(s.project.split('/').pop())}</b><div class="mute">${esc(s.state)}</div></div></div>
+    <div class="mute">${s.broken?'<code>~/.corgi/fences.json</code> is damaged. Fix or delete it.':s.fence.length?'Fence: '+s.fence.map(f=>`<code>${esc(f)}</code>`).join(' '):'No fence yet, so I only record.'}</div>
+    ${s.blocked?`<div class="blocked">Blocked <code>${esc(s.blocked)}</code></div>${s.expandable?'<button data-do="expand">Add to fence</button>':''}<button data-do="ack">Got it</button>`:''}
+    <div>${s.broken?'':`<button data-do="fence">${s.fence.length?'Change':'Draw'} fence…</button>`}${s.fence.length?'<button data-do="unfence">Remove fence</button>':''}<button data-do="stop">${s.stopping?'Stopping at next step':'Stop at next step'}</button></div>
+  </section>`).join('');
+  // compare with what we wrote: innerHTML reads back differently and would rebuild every tick, eating clicks
+  if(html!==shown){$('#list').innerHTML=shown=html;fit()}
+}
+
+const moods=[['working','On patrol.'],['alert','Claude is waiting for you.'],['bark','Woof!'],['sleepy','Napping.']];
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const s=b.closest('section');
+  if(b.dataset.do!=='moods') return send({do:b.dataset.do,id:s?.dataset.id||'',path:s?.dataset.blocked||''});
+  if(demo) return;
+  let i=0;
+  const step=()=>{if(i===moods.length){clearInterval(demo);demo=null;render(last);return}show(moods[i][0],'Demo: '+moods[i][1]);i++};
+  demo=setInterval(step,2500);step();
+});
+render([]);fit();
+</script>
