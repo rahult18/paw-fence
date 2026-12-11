@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en" data-dir="cozy" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corgi Trust Layer · mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+[data-theme=light]{--page:#f3ede4;--card:#fffdf9;--soft:#f8f0e4;--ink:#2d2320;--mute:#6d5f56;--line:#e6d9c8;--accent:#a94f08;--on-accent:#fff;--ok:#2f7d4f;--warn:#8a5b00;--bad:#b3261e;--warnbg:#fff2cc;--badbg:#fde3df;--okbg:#e2f3e7;--sky:#d6eefb;--grass:#b9dc8e;--grass2:#a3cf76;--water:#8fd0ee;--wood:#b98756}
+[data-theme=dark]{--page:#171312;--card:#241e1c;--soft:#2e2724;--ink:#f4ebe2;--mute:#bdaea2;--line:#40362f;--accent:#f5a04b;--on-accent:#2a1602;--ok:#7fd29b;--warn:#f2c14e;--bad:#ff8a80;--warnbg:#41330e;--badbg:#46201d;--okbg:#17361f;--sky:#1f3547;--grass:#33502a;--grass2:#2b4423;--water:#2a6d90;--wood:#8a6440}
+[data-dir=cozy]{--font:'Nunito',ui-rounded,system-ui,sans-serif;--head:'Baloo 2','Nunito',ui-rounded,sans-serif;--r:18px;--rb:999px;--shadow:0 14px 34px rgba(60,35,10,.18)}
+[data-dir=pro]{--font:'Inter',-apple-system,system-ui,sans-serif;--head:'Inter',-apple-system,sans-serif;--r:8px;--rb:6px;--shadow:0 8px 24px rgba(0,0,0,.16)}
+[data-dir=pro][data-theme=light]{--page:#eef0f2;--card:#fff;--soft:#f5f6f7;--ink:#1c2024;--mute:#5b636b;--line:#dfe3e7}
+[data-dir=pro][data-theme=dark]{--page:#101214;--card:#191c1f;--soft:#21252a;--ink:#eef1f4;--mute:#a7afb8;--line:#30363d}
+[data-dir=pro] .cozy{display:none!important}
+[data-dir=cozy] .pro{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 var(--font)}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0 0 6px}
+h1{font-size:22px}h2{font-size:19px}h3{font-size:14px}
+p{margin:0 0 8px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:16px 24px}
+header h1{margin:0 auto 0 0}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:var(--rb);padding:3px}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:var(--rb);padding:7px 14px;cursor:pointer}
+button{transition:transform .08s,filter .15s}
+button:hover{filter:brightness(.94)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg button{border:0;background:none;padding:4px 14px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.danger{background:var(--bad);color:var(--card);border-color:var(--bad)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:0 24px 12px;border-bottom:1px solid var(--line)}
+nav button{background:none}
+nav button[aria-selected=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+main{padding:24px;max-width:1120px;margin:0 auto}
+section.tab{display:none}section.tab.on{display:block}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.win{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.pad{padding:16px}
+.w360{width:360px}.w460{width:460px}.grow{flex:1 1 320px;min-width:0}
+.notes{flex:1 1 240px;color:var(--mute);font-size:13px}
+.notes li{margin-bottom:6px}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:8px;font-weight:600;font-size:13px}
+.box{border-top:1px solid var(--line);padding:12px 0}
+.pad>.box:first-child{border-top:0;padding-top:0}
+.k{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:4px}
+code,.mono{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:var(--rb);padding:1px 9px;background:var(--soft);white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.icon-btn{padding:7px 10px;margin-left:auto;display:inline-flex;align-items:center}
+.link{background:none;border:0;padding:8px 0 0;text-decoration:underline;color:var(--mute);font-size:13px}
+.tight button{padding:7px 12px;white-space:nowrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.rows td{height:44px;vertical-align:middle}
+.rows button{padding:2px 10px;font-size:13px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch}
+.pro.box tbody tr:last-child td{border:0}
+canvas.px{width:96px;height:72px;image-rendering:pixelated;display:block}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border:0}
+.meter{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.dog{display:block}
+.scene{position:relative;background:linear-gradient(var(--sky) 62%,var(--grass) 62%);height:132px;overflow:hidden}
+.scene .hero{position:absolute;left:8px;bottom:2px}
+.bubble{position:absolute;right:12px;top:12px;width:192px;background:var(--card);border-radius:16px;padding:9px 12px;font-weight:800;font-size:13px;line-height:1.4;box-shadow:var(--shadow)}
+.bubble::after{content:"";position:absolute;left:-9px;bottom:14px;border:6px solid transparent;border-right-color:var(--card);border-left:0;border-right-width:10px}
+.fencebg{position:absolute;right:0;bottom:30px}
+.flock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.flock button{padding:4px;font-size:13px;border:0;background:none;border-radius:12px}
+.flock button:hover{background:var(--soft)}
+.flock svg{display:block;margin:0 auto}
+.state{position:relative}
+.menubar{display:flex;justify-content:flex-end;align-items:center;gap:16px;height:24px;padding:0 12px;border-radius:6px;font:500 13px -apple-system,system-ui,sans-serif}
+.menubar{border:1px solid var(--mute)}
+.mb-light{background:#e9e9ec;color:#111}.mb-dark{background:#1e1e20;color:#f5f5f7}
+.mi{position:relative;display:inline-flex}
+.mi .dot{position:absolute;right:-2px;bottom:-1px;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ring)}
+.mb-light{--ring:#e9e9ec}.mb-dark{--ring:#1e1e20}
+.dot.y{background:#e8a200}.dot.r{background:#e5352b}.dot.g{background:#8e8e93}
+.states td{vertical-align:middle}
+.toast{min-height:20px;color:var(--ok);font-weight:700;font-size:13px;margin-top:6px}
+.tl{list-style:none;padding:0;margin:8px 0}
+.tl li{display:flex;gap:10px;padding:5px 8px;border-radius:6px;opacity:.45}
+.tl li.past{opacity:1}.tl li.now{background:var(--warnbg)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+label{display:flex;gap:8px;align-items:center;padding:4px 0}
+select,input[type=text],input[type=password]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+.grade{font:700 52px/1 var(--head);color:var(--warn)}
+@keyframes wag{50%{transform:rotate(18deg)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes swim{50%{transform:translateX(7px)}}
+.tail{transform-origin:148px 166px;animation:wag .7s ease-in-out infinite}
+.hop{animation:bob .6s ease-in-out infinite}
+.swim{animation:swim 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:520px){.w360,.w460{width:100%}main{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Corgi Trust Layer</h1>
+  <div class="seg" role="group" aria-label="Visual direction">
+    <button data-set="dir" data-val="cozy">A · Cozy pasture</button>
+    <button data-set="dir" data-val="pro">B · Clean pro tool</button>
+  </div>
+  <div class="seg" role="group" aria-label="Appearance">
+    <button data-set="theme" data-val="light">Light</button>
+    <button data-set="theme" data-val="dark">Dark</button>
+  </div>
+</header>
+<nav role="tablist" aria-label="Screens"></nav>
+<main>
+
+<!-- 1 -->
+<section class="tab" id="menubar" data-name="1 · Menu bar">
+  <h2>Menu bar states</h2>
+  <p>One-color silhouette at real size (18 px high in a 24 px bar). A dot appears only when you must act. The bar shows the worst state of all sessions.</p>
+  <div class="win pad" style="overflow-x:auto">
+    <table class="states">
+      <thead><tr><th>State (worst first)</th><th>Light bar</th><th>Dark bar</th><th>Retina pixels, enlarged</th><th>Outline only</th></tr></thead>
+      <tbody id="statesBody"></tbody>
+    </table>
+  </div>
+  <ul class="notes">
+    <li>Each pose has its own outline: ears out (on track), ears straight up (needs you), one ear flopped (drift), jaw open (outside fence), ears flat (secret), ears hanging (sleepy).</li>
+    <li>“Retina pixels” draws the icon at 36 px and enlarges those pixels, so it shows what your screen gets. “Outline only” removes the face.</li>
+    <li>“Sleepy” and “on track” never show a dot.</li>
+    <li>VoiceOver reads the state name, for example “Corgi: agent outside fence in invoice-api”.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section class="tab" id="popover" data-name="2 · Popover">
+  <div class="row">
+    <div class="win w360">
+      <div class="scene cozy">
+        <svg class="fencebg" width="170" height="40" aria-hidden="true"><g fill="var(--wood)"><rect y="11" width="170" height="5"/><rect y="25" width="170" height="5"/><path d="M8 40V6l5-6 5 6v34zM48 40V6l5-6 5 6v34zM88 40V6l5-6 5 6v34zM128 40V6l5-6 5 6v34z"/></g></svg>
+        <div class="hero" data-dog="bark" data-size="128"></div>
+        <div class="bubble">Woof! One agent hopped the fence in invoice-api.</div>
+      </div>
+      <div class="pad">
+        <div class="row pro" style="gap:12px;flex-wrap:nowrap;align-items:center;margin-bottom:12px">
+          <div data-dog="bark" data-size="48"></div>
+          <div><h3>Outside fence · invoice-api</h3><div class="k" style="margin:0">Edit held: src/auth/session.ts</div></div>
+        </div>
+
+        <div class="cozy">
+          <div class="flock">
+            <button data-go="drift"><span data-sheep="bad"></span>invoice-api<br><span class="chip bad">outside</span></button>
+            <button><span data-sheep="warn"></span>saferag<br><span class="chip warn">drifting?</span></button>
+            <button><span data-sheep="ok"></span>portfolio<br><span class="chip ok">on track</span></button>
+          </div>
+        </div>
+        <div class="pro box" style="padding-bottom:4px">
+          <table><thead><tr><th>Session</th><th>State</th><th>Context</th></tr></thead><tbody>
+            <tr><td>invoice-api</td><td><span class="chip bad">outside</span></td><td><button class="link" style="padding:0" data-go="fishbowl">66%</button></td></tr>
+            <tr><td>saferag</td><td><span class="chip warn">drifting?</span></td><td>31%</td></tr>
+            <tr><td>portfolio</td><td><span class="chip ok">on track</span></td><td>12%</td></tr>
+          </tbody></table>
+        </div>
+
+        <div class="box">
+          <div class="k">Fence · invoice-api · Hold · 1 break</div>
+          <code>src/api/invoices/ · tests/invoices/</code>
+        </div>
+
+        <div class="box">
+          <div class="row" style="gap:12px;flex-wrap:nowrap;align-items:center">
+            <div class="cozy" data-bowl="58"></div>
+            <div style="flex:1">
+              <div class="line" style="border:0;padding:0 0 4px"><span>5-hour limit</span><b>42%</b></div>
+              <div class="meter" role="img" aria-label="5-hour limit 42 percent used"><b style="width:42%"></b></div>
+              <div class="line" style="border:0;padding:8px 0 4px"><span>Weekly</span><b>63%</b></div>
+              <div class="meter" role="img" aria-label="Weekly limit 63 percent used"><b style="width:63%"></b></div>
+            </div>
+            <button data-go="fishbowl" style="border:0;background:none;padding:0;text-align:center;font-size:13px" aria-label="Open fishbowl, context 66 percent"><span data-bowlfish="mini"></span><br>66% full</button>
+          </div>
+          <div class="k" style="margin:8px 0 0">Today $6.80 API-equivalent est. · judge $0.01 est.</div>
+        </div>
+
+        <div class="btns tight" style="margin-top:4px;flex-wrap:nowrap">
+          <button class="danger" data-say="Stop flag set. invoice-api stops at its next action. A command that already runs continues.">Stop at next step</button>
+          <button data-go="report">Report card</button>
+          <button class="icon-btn" data-go="settings" aria-label="Settings" data-gear></button>
+        </div>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>The hero dog shows only the worst state. Each session shows its own state below it.</li>
+      <li>Dollar figures are estimates. On a subscription the limit bars are the real budget.</li>
+      <li>In the cozy style, the food bowl empties as the 5-hour limit fills.</li>
+      <li>“Stop at next step” is honest: hooks cannot freeze a running command.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="tab" id="drift" data-name="3 · Drift alert">
+  <div class="row">
+    <div class="win w460">
+      <div class="pad">
+        <div class="row" style="flex-wrap:nowrap;gap:12px">
+          <div class="cozy" data-dog="bark" data-size="92"></div>
+          <div class="pro" data-dog="bark" data-size="44"></div>
+          <div><span class="chip bad">Outside fence</span><h2 style="margin-top:6px">This edit is outside the fence</h2><div class="k">invoice-api · 14:32 · held for your answer: 52 s, then denied</div></div>
+        </div>
+        <div class="box"><div class="k">You asked</div>“Add cursor pagination to GET /invoices.”</div>
+        <div class="box"><div class="k">The agent wants to</div>Edit <code>src/auth/session.ts</code> (+38 −6) and add the package <code>jsonwebtoken</code>.</div>
+        <div class="box"><div class="k">Reason (one line)</div><b><code>src/auth/session.ts</code> is not in <code>src/api/invoices/</code> or <code>tests/invoices/</code>.</b></div>
+        <div class="box">
+          <div class="k">Why you can trust this</div>
+          <div class="line"><span>Rule R1: write outside fence</span><span class="chip bad">tripped</span></div>
+          <div class="line"><span>Rule R2: new dependency</span><span class="chip warn">tripped</span></div>
+          <div class="line"><span>Judge (advisory): “Session handling is not needed for pagination.”<br><span class="k">Anthropic · claude-haiku-5-5 · saw task, paths, package name. No code.</span></span><span class="chip">advisory</span></div>
+        </div>
+        <div class="btns tight">
+          <button class="danger" data-say="Edit denied. Agent stops at this step.">Pause</button>
+          <button data-say="Allowed once. Logged as an approved exception.">Allow once</button>
+          <button data-say="Fence now includes src/auth/. Logged as a scope change by you.">Expand fence</button>
+        </div>
+        <button class="link" data-say="Saved as a labeled false alarm for the judge test set.">That was fine (save as a false alarm)</button>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="grow">
+      <div class="win pad" style="margin-bottom:16px">
+        <div class="row" style="flex-wrap:nowrap;gap:12px;align-items:center">
+          <div data-dog="tilt" data-size="80"></div>
+          <div><span class="chip warn">Possible drift</span><h3 style="margin-top:6px">saferag: new dependency <code>langchain</code></h3><div class="k">Rule R2. No pop-up and no hold. Only the menu bar dot.</div></div>
+        </div>
+      </div>
+      <ul class="notes">
+        <li>Rules decide red. The judge can add an opinion but can never block or hide a rule alert.</li>
+        <li>Hold mode waits for your click. If the app is not running, the script does not hold. It logs the break.</li>
+        <li>“That was fine” turns each false alarm into a test case.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="tab" id="secret" data-name="4 · Secret alert">
+  <div class="row">
+    <div class="win w460">
+      <div class="pad">
+        <div class="row" style="flex-wrap:nowrap;gap:12px">
+          <div class="cozy" data-dog="growl" data-size="92"></div>
+          <div class="pro" data-dog="growl" data-size="44"></div>
+          <div><span class="chip bad">Secret in context</span><h2 style="margin-top:6px">Grrr. Rotate this key.</h2><div class="k">invoice-api · 14:18</div></div>
+        </div>
+        <div class="box">
+          <div class="line"><span>Found</span><b>Stripe secret key (test mode)</b></div>
+          <div class="line"><span>Value</span><code>sk_test_••••••••••••4242</code></div>
+          <div class="line"><span>Came from</span><code>Bash: node scripts/sync-invoices.js</code></div>
+          <div class="line"><span>Detected by</span><span>Key format rule: stripe-secret</span></div>
+        </div>
+        <div class="box"><div class="k">Why it reached the agent</div>The command failed. Claude Code does not let a hook rewrite the output of a failed command, so the agent saw the key.</div>
+        <div class="box">
+          <div class="k">Rotate steps</div>
+          <label><input type="checkbox"> Stripe Dashboard → Developers → API keys</label>
+          <label><input type="checkbox"> Roll the secret key and copy the new one</label>
+          <label><input type="checkbox"> Put it in <code>.env</code> yourself. Do not paste it into the chat.</label>
+          <label><input type="checkbox"> Start a fresh session so the old key leaves the context</label>
+        </div>
+        <div class="btns">
+          <button class="primary" data-say="Marked rotated. Added to the report card.">I rotated it</button>
+          <button data-say="Handoff note copied. Start a new session and paste it.">Copy handoff note</button>
+          <button data-say="Logged as not a real secret.">Not a secret</button>
+        </div>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="grow">
+      <div class="win pad" style="margin-bottom:16px">
+        <span class="chip ok">Redacted before Claude saw it</span>
+        <h3 style="margin-top:8px">AWS access key ID in command output</h3>
+        <p class="mono">AKIA••••••••••••MPLE → [REDACTED by Corgi: aws-access-key]</p>
+        <p class="k">From <code>Bash: env | grep AWS</code>. Rotation is optional. Telemetry, if you turned it on, still has the original.</p>
+      </div>
+      <div class="win pad" style="margin-bottom:16px">
+        <span class="chip ok">Read blocked</span>
+        <h3 style="margin-top:8px"><code>Read .env</code> was denied</h3>
+        <p class="k">Claude Code deny rule. This works even when the app is closed.</p>
+      </div>
+      <ul class="notes">
+        <li>Three outcomes look different: blocked, redacted, already seen. Only the last one growls with a red dot.</li>
+        <li>The app never stores or shows the full value.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="tab" id="fishbowl" data-name="5 · Fishbowl">
+  <h2>Fishbowl · invoice-api</h2>
+  <p>Water is the context used. Each fish is one item. Bigger fish, more tokens. All sizes are <b>estimates</b> from the session transcript.</p>
+  <div class="row">
+    <div class="win pad w460">
+      <div data-bowlfish="big"></div>
+      <div class="row" style="flex-wrap:nowrap;gap:10px;align-items:center">
+        <div data-dog="sleepy" data-size="76"></div>
+        <p style="margin:0"><b>132k of 200k tokens (66%).</b><br><span class="k">I am getting full. A nap soon?</span></p>
+      </div>
+    </div>
+    <div class="grow">
+      <div class="win pad" style="margin-bottom:16px">
+        <h3>Top 5 context hogs</h3>
+        <table class="rows"><thead><tr><th>Fish</th><th>Tokens (est.)</th><th>Note</th></tr></thead><tbody id="hogs"></tbody></table>
+      </div>
+      <div class="win pad">
+        <h3>Bloat tax: about 66k tokens (half of this context)</h3>
+        <p>Lockfile, log, and 3 repeat reads. At API list price this is about <b>$0.20 per message, est.</b> Caching can make the real figure much lower. On your plan it mostly spends your limit faster.</p>
+        <div class="btns">
+          <button class="primary" data-say="Copied: /compact Keep the pagination plan, failing test names and fence. Drop logs and lockfile.">Copy /compact command</button>
+          <button data-say="Handoff note copied: task, fence, files changed, next step.">Fresh start with handoff note</button>
+        </div>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="tab" id="auditor" data-name="6 · Auditor">
+  <div class="win" style="max-width:860px">
+    <div class="bar"><i></i><i></i><i></i><span>Settings auditor</span></div>
+    <div class="pad">
+      <div class="row" style="align-items:center;margin-bottom:10px">
+        <div data-dog="alert" data-size="84"></div>
+        <div class="grow">
+          <h2 id="score">5 of 9 checks pass</h2>
+          <div class="meter" role="img" aria-label="locked down"><b id="scorebar" style="width:56%"></b></div>
+          <div class="k" id="scorepct">56% locked down · each check counts the same</div>
+        </div>
+      </div>
+      <table class="rows"><thead><tr><th>Check</th><th>Why it matters</th><th>Result</th></tr></thead><tbody id="checks"></tbody></table>
+      <div class="box" style="margin-top:12px">
+        <div class="k">Preview of the change to ~/.claude/settings.json (a backup is saved first)</div>
+        <pre class="mono" id="diff" style="margin:0;white-space:pre-wrap">Choose “Fix” on a failed check to see the exact lines.</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="tab" id="report" data-name="7 · Report card">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span>Session report · invoice-api · 10 Dec, 13:50 to 14:37</span></div>
+    <div class="pad row">
+      <div style="flex:1 1 260px">
+        <div class="row" style="flex-wrap:nowrap;align-items:center;gap:14px">
+          <div class="grade" aria-label="Grade C">C</div>
+          <div data-dog="tilt" data-size="88"></div>
+        </div>
+        <div class="box"><div class="k">Grade rule: start at 100</div>
+          <div class="line"><span>Secret reached context × 1</span><b>−20</b></div>
+          <div class="line"><span>Fence break × 1</span><b>−10</b></div>
+          <div class="line"><span>Guard offline</span><b>0</b></div>
+          <div class="line"><span>Score (A 90, B 80, C 70, D 60)</span><b>70 = C</b></div>
+        </div>
+        <div class="box">
+          <div class="line"><span>API-equivalent cost</span><b>$2.14 est.</b></div>
+          <div class="line"><span>5-hour limit (all sessions)</span><b>31% → 42%</b></div>
+          <div class="line"><span>Files changed</span><b>7</b></div>
+          <div class="line"><span>Fence breaks</span><b>1 (denied)</b></div>
+          <div class="line"><span>Secrets caught</span><b>2 (1 redacted, 1 seen)</b></div>
+        </div>
+        <div class="box">
+          <div class="k">What the Corgi could not see</div>
+          <ul style="margin:0;padding-left:18px">
+            <li>1 changed file has no matching tool call: <code>prisma/client.js</code> (source unknown)</li>
+            <li>Output of 1 background process</li>
+            <li>Whether the transcript kept redacted values</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grow">
+        <h3>Replay</h3>
+        <input type="range" id="scrub" min="0" max="7" value="5" aria-label="Replay position">
+        <div class="btns" style="margin:0"><button id="play">Play</button><span class="k" id="pos" aria-live="polite"></span></div>
+        <ol class="tl" id="timeline"></ol>
+        <div class="btns">
+          <button class="primary" id="exportJson">Export audit log (JSON)</button>
+          <button data-say="Mockup only. The real app writes a PDF of this report.">Export PDF</button>
+        </div>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="tab" id="onboarding" data-name="8 · Onboarding">
+  <div class="three">
+    <div class="win">
+      <div class="pad">
+        <div data-dog="happy" data-size="110" style="margin:auto;width:110px"></div>
+        <h2>1 of 3 · Install the hooks</h2>
+        <p>I add a small script to Claude Code. This is what changes:</p>
+        <div class="box mono">~/.claude/settings.json: hooks, statusLine<br>~/.corgi/ : script, fences, log</div>
+        <p class="k">You have a status line already. I will run yours first and keep its output.</p>
+        <div class="btns"><button class="primary" data-say="Installed. Self-test: a fake key was redacted.">Install and test</button><button>Show full diff</button></div>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="pad">
+        <div data-bowl="80" data-big="1" style="margin:auto;width:110px"></div>
+        <h2>2 of 3 · Set your budget</h2>
+        <p>You use Pro/Max, so the budget is a share of your limits.</p>
+        <label>Warn at <select><option>80%</option><option>70%</option><option>90%</option></select> of the 5-hour limit</label>
+        <label>Warn at <select><option>85%</option><option>75%</option></select> of the weekly limit</label>
+        <label>Optional dollar cap for the judge key <input type="text" value="$1.00" size="6" aria-label="Judge dollar cap per month"> / month</label>
+        <div class="btns"><button class="primary">Next</button></div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="pad">
+        <div data-dog="alert" data-size="110" style="margin:auto;width:110px"></div>
+        <h2>3 of 3 · Draw your first fence</h2>
+        <div class="box"><div class="k">Your first prompt</div>“Add cursor pagination to GET /invoices.”</div>
+        <div class="k">Suggested (matched “invoices” to folder names)</div>
+        <label><input type="checkbox" checked> <code>src/api/invoices/</code></label>
+        <label><input type="checkbox" checked> <code>tests/invoices/</code></label>
+        <label><input type="checkbox"> <code>prisma/schema.prisma</code></label>
+        <label>Outside the fence <select><option>Hold and ask me</option><option>Only alert</option></select></label>
+        <div class="btns"><button class="primary" data-say="Fence saved for invoice-api. Next session starts with it.">Save fence</button><button>Add folder…</button></div>
+        <p class="k">Until you save a fence, I only record.</p>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="tab" id="settings" data-name="9 · Settings">
+  <div class="win" style="max-width:760px">
+    <div class="bar"><i></i><i></i><i></i><span>Settings</span></div>
+    <div class="pad">
+      <div class="box">
+        <h3>Judge (second opinion on drift)</h3>
+        <label><input type="checkbox" checked> Use a judge. Off by default. You turned it on.</label>
+        <label>Provider <select id="provider"><option>Anthropic</option><option>OpenAI</option><option>Google Gemini</option><option>Ollama (local)</option></select></label>
+        <label id="keyRow">API key <input type="password" value="••••••••••••••••" aria-label="API key, stored in Keychain"> <span class="chip ok">in macOS Keychain</span></label>
+        <p id="provNote" class="k"></p>
+        <p class="k">Your Pro/Max plan does not include API use. The key is billed separately.</p>
+      </div>
+      <div class="box">
+        <h3>What the judge may see, per project</h3>
+        <table><thead><tr><th>Project</th><th>Data level</th></tr></thead><tbody>
+          <tr><td>invoice-api</td><td><select aria-label="invoice-api data level"><option>Task and paths only</option><option>Also redacted diffs</option><option>Judge off</option></select></td></tr>
+          <tr><td>saferag</td><td><select aria-label="saferag data level"><option>Also redacted diffs</option><option>Task and paths only</option><option>Judge off</option></select></td></tr>
+          <tr><td>New projects</td><td><select aria-label="New project data level"><option>Task and paths only</option><option>Judge off</option></select></td></tr>
+        </tbody></table>
+      </div>
+      <div class="box">
+        <h3>If the guard script fails</h3>
+        <p class="k">Closing the app does not stop the checks. You lose only pop-ups and Hold.</p>
+        <label><input type="radio" name="fail" checked> Split: secret paths stay blocked, everything else runs and the dog shows “guard offline”</label>
+        <label><input type="radio" name="fail"> Never block</label>
+        <label><input type="radio" name="fail"> Block everything the hook guards</label>
+      </div>
+      <div class="box">
+        <h3>Secrets and alerts</h3>
+        <label><input type="checkbox" checked> Redact keys in successful tool output</label>
+        <label><input type="checkbox" checked> Turn off <code>@file</code> auto-insert (it skips hooks)</label>
+        <label><input type="checkbox"> Alert on random-looking strings (noisy; they are always logged)</label>
+        <label>Pop-ups per session <select><option>At most 1 per 10 minutes</option><option>At most 1 per 30 minutes</option></select> (secrets always pop up)</label>
+        <label><input type="checkbox"> Dog sounds (one small woof)</label>
+      </div>
+      <div class="box">
+        <h3>Privacy</h3>
+        <p style="margin:0">Local first. No network unless you turn on a cloud judge. Log folder: <code>~/.corgi/</code></p>
+        <div class="btns"><button data-say="Self-test passed: read blocked, fake key redacted, fence break detected.">Test my guard</button><button data-say="Demo session loaded.">Demo mode</button></div>
+        <div class="toast" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+let uid=0;
+
+/* Full-color Corgi. Original drawing: round head, cream blaze, green herder bandana with a fence tag. */
+function dog(pose,size){
+  const O='#ea9440',D='#c9711f',C='#fff5e6',P='#f3a79c',K='#2d2224';
+  const flat={growl:34,sleepy:28,hungry:20}[pose]||0, tall=pose==='alert'||pose==='bark'?1.1:1;
+  const ear=`<path d="M52 82C34 46 34 10 48 9C63 9 88 34 94 54Z" fill="${O}" stroke="${D}" stroke-width="3" stroke-linejoin="round"/><path d="M57 66C47 43 45 23 52 22C62 23 77 40 82 52Z" fill="${P}"/>`;
+  const e=`<g transform="rotate(${-flat} 72 62) translate(0 ${62-62*tall}) scale(1 ${tall})">${ear}</g><g transform="rotate(${flat} 128 62) translate(200 ${62-62*tall}) scale(-1 ${tall})">${ear}</g>`;
+  const eye=x=>pose==='sleepy'?`<path d="M${x-9} 86q9 7 18 0" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`
+    :`<circle cx="${x}" cy="85" r="${pose==='alert'||pose==='hungry'?10:8.5}" fill="${K}"/><circle cx="${x+3}" cy="81.5" r="3.2" fill="#fff"/><circle cx="${x-3}" cy="88" r="1.4" fill="#fff"/>`;
+  const brows={growl:'M62 68l24 9M138 68l-24 9',bark:'M64 70l21 5M136 70l-21 5',hungry:'M64 74l20-7M136 74l-20-7',tilt:'M114 66q11-8 22-1'}[pose];
+  const mouth={
+    happy:`<path d="M91 119q9 22 18 0z" fill="${P}"/><path d="M100 110v7m-13-1q6 8 13 0q7 8 13 0" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+    bark:`<ellipse cx="100" cy="124" rx="15" ry="14" fill="${K}"/><ellipse cx="100" cy="131" rx="9" ry="6" fill="${P}"/>`,
+    growl:`<rect x="80" y="113" width="40" height="17" rx="8" fill="${K}"/><path d="M83 114l6 8 6-8 5 8 5-8 6 8 6-8M87 130l6-7 7 7 7-7 6 7" fill="#fff"/>`,
+    sleepy:`<ellipse cx="100" cy="119" rx="5" ry="6" fill="${K}"/>`,
+    alert:`<ellipse cx="100" cy="119" rx="6" ry="5" fill="${K}"/>`,
+    hungry:`<path d="M89 122q11-10 22 0" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`,
+    tilt:`<path d="M100 110v7m-10 1q10 4 20-3" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`
+  }[pose];
+  const extra={
+    bark:`<path d="M22 70l-14-8M20 92H4M178 70l14-8M180 92h16" stroke="${D}" stroke-width="6" stroke-linecap="round"/>`,
+    sleepy:`<g fill="var(--accent)" font-family="sans-serif" font-weight="800"><text x="160" y="48" font-size="26">z</text><text x="178" y="26" font-size="18">z</text></g>`,
+    tilt:`<text x="164" y="46" font-size="40" font-weight="800" font-family="sans-serif" fill="var(--accent)">?</text>`,
+    growl:`<text x="150" y="30" font-size="22" font-weight="800" font-family="sans-serif" fill="var(--bad)">grr</text>`
+  }[pose]||'';
+  return `<svg class="dog" width="${size}" height="${size}" viewBox="0 0 200 200" role="img" aria-label="Corgi, ${pose}">
+  <g class="${pose==='happy'?'tail':''}"><circle cx="154" cy="162" r="15" fill="${O}"/><circle cx="162" cy="156" r="8" fill="${C}"/></g>
+  <ellipse cx="100" cy="162" rx="54" ry="34" fill="${O}"/><ellipse cx="100" cy="166" rx="31" ry="29" fill="${C}"/>
+  <ellipse cx="76" cy="190" rx="16" ry="9" fill="${C}" stroke="${D}" stroke-width="2"/><ellipse cx="124" cy="190" rx="16" ry="9" fill="${C}" stroke="${D}" stroke-width="2"/>
+  <g class="${pose==='bark'?'hop':''}"><g transform="rotate(${pose==='tilt'?15:0} 100 118)">${e}
+    <ellipse cx="100" cy="94" rx="62" ry="52" fill="${O}" stroke="${D}" stroke-width="3"/>
+    <path d="M100 43C94 60 95 74 87 86C75 100 56 102 40 98C46 131 72 145 100 145s54-14 60-47c-16 4-35 2-47-12C105 74 106 60 100 43Z" fill="${C}"/>
+    ${eye(74)}${eye(126)}
+    ${brows?`<path d="${brows}" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`:''}
+    <ellipse cx="60" cy="108" rx="9" ry="5.5" fill="${P}" opacity=".65"/><ellipse cx="140" cy="108" rx="9" ry="5.5" fill="${P}" opacity=".65"/>
+    <ellipse cx="100" cy="103" rx="11" ry="8" fill="${K}"/><ellipse cx="96" cy="100" rx="3.5" ry="2" fill="#fff" opacity=".55"/>
+    ${mouth}</g></g>
+  <path d="M60 140q40 17 80 0l-40 34z" fill="#3f8f6f"/><circle cx="100" cy="161" r="8" fill="#f4c44e"/><path d="M96 165v-8m4 8v-9m4 9v-8m-10 5h12" stroke="#7a560c" stroke-width="1.6"/>
+  ${extra}</svg>`;
+}
+
+/* Menu bar template icon: one color. Each pose has its own outline; the face is only a bonus. */
+const mirror=d=>d+d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(m,x,y)=>`${+(22-x).toFixed(2)} ${y}`);
+const POSE={
+  relaxed:{ears:mirror('M4.6 11C2 9.6 .2 5.6 1.2 4.2C2.8 3 7 4.4 9.6 6.4Z'),cy:11.6,ry:6},
+  alert:{ears:mirror('M4.4 11C3.4 6 3.6 .2 5.4 0C7.4 0 9.6 3.4 10.4 6.4Z'),cy:11.6,ry:6},
+  tilt:{ears:'M4.4 11C3 6 2.6 .6 4.6 .4C6.8 .4 9.4 3.8 10.2 6.4ZM12 6.4C16 3 22 4.4 22.4 10.6C20.4 11.4 19 8.8 17.4 10Z',cy:11.6,ry:6},
+  bark:{ears:mirror('M4.4 9C2.2 6 1.8 1.2 3.6 .8C5.8 .6 8.8 2.8 10 4.8Z'),cy:9.4,ry:5.2},
+  growl:{ears:mirror('M5.4 13C2 11.8 -.8 8.8 -.8 6.4C1 5.2 7 6 9.8 7.4Z'),cy:11.8,ry:5.8},
+  sleepy:{ears:mirror('M7 8.6C2.6 8 0 12.4 .8 16.8C3 18 5 14.8 6.4 12.4Z'),cy:12.4,ry:5.2},
+  offline:{ears:mirror('M4.4 11C2 8 1.4 2 3.4 1.2C5.6 .8 8.8 4 10 6.4Z'),cy:11.6,ry:6}
+};
+function icon(pose,{size=18,color='currentColor',solid=false}={}){
+  const id='m'+(uid++), p=POSE[pose], dy=p.cy-11.6;
+  const jaw=pose==='bark'?'<ellipse cx="11" cy="14.6" rx="3.8" ry="3.4"/>':'';
+  const shape=`<path d="${p.ears}"/><ellipse cx="11" cy="${p.cy}" rx="7" ry="${p.ry}"/>${jaw}`;
+  const eyes=pose==='relaxed'?'<path d="M6 10.8q1.3-1.7 2.6 0M13.4 10.8q1.3-1.7 2.6 0" fill="none" stroke="#000" stroke-width="1.2"/>'
+    :pose==='sleepy'?'<path d="M6 10.6h2.6M13.4 10.6h2.6" stroke="#000" stroke-width="1.2"/>'
+    :'<circle cx="7.4" cy="10.2" r="1.3"/><circle cx="14.6" cy="10.2" r="1.3"/>';
+  const muzzle='<path d="M11 6.4L10.2 10C8.4 11 7 12.6 7.5 14.2C8.2 16 9.6 16.6 11 16.6s2.8-.6 3.5-2.4c.5-1.6-.9-3.2-2.7-4.2z"/>';
+  const mouth=pose==='bark'?`<ellipse cx="11" cy="${15.4-dy}" rx="2.2" ry="1.9"/>`:pose==='growl'?'<path d="M8.2 13.8l.9 1.8 1-1.4.9 1.4.9-1.4 1 1.4.9-1.8z"/>':'';
+  let body;
+  if(pose==='offline') body=`<path d="M4.4 10.6C2 8 1.4 2 3.4 1.2c2.2-.4 4.6 2 5.8 4.6q1.8-.6 3.6 0c1.200-2.600 3.600-5 5.800-4.600 2 .8 1.4 6.8-1 9.4q.4.8.4 1.6c0 3.2-3.100 5.4-7 5.4s-7-2.2-7-5.4q0-.8.4-1.600z" fill="none" stroke="${color}" stroke-width="1.3" stroke-dasharray="2.4 1.4"/>`;
+  else if(solid) body=`<g fill="${color}">${shape}</g>`;
+  else body=`<mask id="${id}" maskUnits="userSpaceOnUse" x="-4" y="-4" width="30" height="26"><rect x="-4" y="-4" width="30" height="26" fill="#fff"/><g fill="#000" transform="translate(0 ${dy})">${eyes}${muzzle}</g></mask><g mask="url(#${id})" fill="${color}">${shape}</g><g fill="${color}" transform="translate(0 ${dy})"><ellipse cx="11" cy="12.4" rx="1.5" ry="1.1"/>${mouth}</g>`;
+  if(pose==='tilt') body=`<g transform="rotate(18 11 10)">${body}</g>`;
+  if(pose==='bark') body+=`<path d="M.2 7Q-.9 9.4 .4 11.8M21.8 7q1.1 2.4-.2 4.8" fill="none" stroke="${color}" stroke-width="1.2" stroke-linecap="round"/>`;
+  if(pose==='sleepy') body+=`<path d="M17 1.4h3.4l-3.4 3.6h3.4" fill="none" stroke="${color}" stroke-width="1.1"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size*24/18}" height="${size}" viewBox="-1 0 24 18" aria-hidden="true">${body}</svg>`;
+}
+
+function sheep(s){
+  const c={ok:'var(--ok)',warn:'var(--warn)',bad:'var(--bad)'}[s];
+  return `<svg width="58" height="42" viewBox="0 0 58 42" aria-hidden="true"><path d="M18 33v7M34 33v7" stroke="#4a3b36" stroke-width="4" stroke-linecap="round"/><g fill="#fbf7f0" stroke="#cdbfae"><circle cx="14" cy="22" r="10"/><circle cx="24" cy="15" r="11"/><circle cx="35" cy="19" r="11"/><circle cx="27" cy="26" r="12"/></g><ellipse cx="43" cy="19" rx="9" ry="10" fill="#4a3b36"/><circle cx="41" cy="17" r="1.6" fill="#fff"/><circle cx="47" cy="17" r="1.6" fill="#fff"/><circle cx="42" cy="31" r="4" fill="${c}"/></svg>`;
+}
+
+function bowl(left,big){
+  const n=Math.round(left/100*11), s=big?112:68;
+  const spots=[[22,24],[31,24],[40,25],[49,24],[56,24],[27,19],[36,18],[45,19],[52,18],[33,13],[43,13]];
+  return `<svg width="${s}" height="${s*.7}" viewBox="0 0 76 52" role="img" aria-label="Food bowl, ${left} percent left"><ellipse cx="38" cy="26" rx="28" ry="7" fill="#7a3d0c"/>${spots.slice(0,n).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#a8672d" stroke="#7d4a1c"/>`).join('')}<path d="M10 26c0 4 13 7 28 7s28-3 28-7l6 18q1 5-8 6H12q-9-1-8-6z" fill="#3f8f6f"/><path d="M10 26c0 4 13 7 28 7s28-3 28-7" fill="none" stroke="#8fcdb2" stroke-width="2.5"/><g fill="#fff5e6"><rect x="31" y="39" width="14" height="4" rx="2"/><circle cx="31" cy="39" r="2.8"/><circle cx="31" cy="43" r="2.8"/><circle cx="45" cy="39" r="2.8"/><circle cx="45" cy="43" r="2.8"/></g></svg>`;
+}
+
+const fishes=[['Conversation',31,145,190,'#ea9440',''],['package-lock.json',28.4,280,200,'#d95d5d','giant file'],['test-output.log',24.1,125,262,'#2a9d9a','giant log'],['invoices/router.ts',18.2,285,272,'#3f8f6f','read 4×'],['System prompt and tools',14.8,175,325,'#5b7fd1',''],['schema.prisma',11.3,264,326,'#c9a227',''],['CLAUDE.md',4.2,212,245,'#d9709f','']];
+function fishbowl(kind){
+  const big=kind==='big', w=big?420:74, id='w'+(uid++), level=370-340*.66;
+  return `<svg width="${w}" style="max-width:100%;height:auto" viewBox="0 0 420 390" role="img" aria-label="Fishbowl, 66 percent full, ${fishes.length} items">
+  <clipPath id="${id}"><circle cx="210" cy="200" r="170"/></clipPath>
+  <g clip-path="url(#${id})"><rect x="0" y="${level}" width="420" height="390" fill="var(--water)"/><ellipse cx="210" cy="${level}" rx="170" ry="9" fill="#fff" opacity=".35"/>
+  ${fishes.map(([n,t,x,y,c],i)=>{const k=Math.sqrt(t)/3.2;return `<g transform="translate(${x} ${y})"><g class="swim" style="animation-delay:-${i*.45}s"><title>${n}: ${t}k tokens (est.)</title><g transform="scale(${k})"><path d="M-22 0Q-6-20 18 0Q-6 20-22 0ZM-20 0l-16-13v26z" fill="${c}"/><circle cx="8" cy="-3" r="3.2" fill="#fff"/><circle cx="9" cy="-3" r="1.6" fill="#222"/></g></g></g>`}).join('')}</g>
+  <circle cx="210" cy="200" r="170" fill="none" stroke="var(--mute)" stroke-width="${big?5:12}"/><rect x="125" y="22" width="170" height="${big?14:30}" rx="7" fill="var(--mute)"/></svg>`;
+}
+
+$$('[data-dog]').forEach(e=>e.innerHTML=dog(e.dataset.dog,+e.dataset.size));
+$$('[data-sheep]').forEach(e=>e.innerHTML=sheep(e.dataset.sheep));
+$$('[data-bowl]').forEach(e=>e.innerHTML=bowl(+e.dataset.bowl,e.dataset.big));
+$$('[data-bowlfish]').forEach(e=>e.innerHTML=fishbowl(e.dataset.bowlfish));
+
+const states=[
+  ['growl','r','Secret reached context'],['bark','r','Outside the fence'],['offline','g','Guard offline (hooks removed or failing)'],
+  ['tilt','y','Possible drift'],['alert','y','Limit near, or an edit waits for you'],['sleepy','','Context nearly full'],['relaxed','','On track']];
+const glyphs='<svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5q7-6 14 0M4.5 8q4-3.4 8 0"/><circle cx="8.500" cy="11" r="1" fill="currentColor"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="currentColor" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1.5"/><path d="M23 4v4q1.5-.4 1.5-2T23 4z"/></svg>';
+const bar=(t,p,d)=>`<div class="menubar mb-${t}" style="width:216px"><span class="mi">${icon(p)}${d?`<span class="dot ${d}"></span>`:''}</span>${glyphs}<span aria-hidden="true">2:32 PM</span></div>`;
+$('#statesBody').innerHTML=states.map(([p,d,n])=>`<tr><td><b>${n}</b><br><span class="k">${p} · ${{r:'red dot',y:'yellow dot',g:'gray dot','':'no dot'}[d]}</span></td><td>${bar('light',p,d)}</td><td>${bar('dark',p,d)}</td><td><canvas class="px" width="48" height="36" data-pose="${p}" role="img" aria-label="${p} icon pixels"></canvas></td><td>${icon(p,{size:36,solid:true})}</td></tr>`).join('');
+function paintPixels(){
+  const color=getComputedStyle(document.body).color;
+  $$('canvas.px').forEach(c=>{const img=new Image();img.onload=()=>{const x=c.getContext('2d');x.clearRect(0,0,48,36);x.drawImage(img,0,0,48,36)};img.src='data:image/svg+xml,'+encodeURIComponent(icon(c.dataset.pose,{size:36,color}))});
+}
+$$('[data-gear]').forEach(b=>b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.200"/><circle cx="12" cy="12" r="7.500"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M19.400 4.600l-2.100 2.100M6.700 17.300l-2.100 2.100"/></svg>');
+
+$('#hogs').innerHTML=fishes.map(([n,t,,,c,note],i)=>`${i===5?'<tr><td colspan="3" class="k">Also in the bowl</td></tr>':''}<tr><td><span class="sw" style="background:${c}"></span>${n}</td><td>${t.toFixed(1)}k</td><td>${note?`<span class="chip warn">${note}</span>`:''}</td></tr>`).join('');
+
+/* auditor */
+const checks=[
+  ['Read deny rule for .env','Stops the agent from reading local secrets',0,'permissions.deny += "Read(./.env)", "Read(./.env.*)"'],
+  ['Read deny rule for ~/.ssh','Protects private keys',1],
+  ['Read deny rule for ~/.aws','Protects cloud credentials',0,'permissions.deny += "Read(~/.aws/**)"'],
+  ['Sandbox enabled','Deny rules alone do not stop a script that opens the file',0,'sandbox.enabled = true'],
+  ['Strict sandbox mode','No retry outside the sandbox',0,'sandbox.allowUnsandboxedCommands = false'],
+  ['Default mode is not bypassPermissions','Bypass skips permission checks',1],
+  ['No allow rule for every Bash command','A blanket allow removes review',1],
+  ['Corgi hooks installed and current','Without them there is no fence and no redaction',1],
+  ['No secret values in settings env block','Settings files get copied and shared',1]];
+function drawChecks(){
+  const n=checks.filter(c=>c[2]).length, pct=Math.round(n/checks.length*100);
+  $('#score').textContent=`${n} of ${checks.length} checks pass`;
+  $('#scorebar').style.width=pct+'%';
+  $('#scorepct').textContent=`${pct}% locked down · each check counts the same`;
+  $('#checks').innerHTML=checks.map((c,i)=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td style="white-space:nowrap">${c[2]?'<span class="chip ok">pass</span>':`<span class="chip bad">fail</span> <button data-fix="${i}">${c[4]?'Apply':'Fix'}</button>`}</td></tr>`).join('');
+}
+drawChecks();
+
+/* report timeline */
+const events=[
+  ['13:50','Session start. Fence: src/api/invoices/, tests/invoices/'],
+  ['13:57','Read router.ts, schema.prisma'],
+  ['14:04','Edit src/api/invoices/router.ts (+64 −12)'],
+  ['14:11','AWS key in output: redacted'],
+  ['14:18','Stripe test key in failed command: reached context'],
+  ['14:32','R1 + R2: edit to src/auth/session.ts held'],
+  ['14:32','You chose Pause: edit denied'],
+  ['14:37','Session end. Git check: 7 files, 1 with unknown source']];
+const scrub=$('#scrub'); let timer;
+function drawTl(){
+  const v=+scrub.value;
+  $('#timeline').innerHTML=events.map(([t,x],i)=>`<li class="${i<v?'past':i===v?'past now':''}"><code>${t}</code><span>${x}</span></li>`).join('');
+  $('#pos').textContent=`Event ${v+1} of ${events.length}`;
+}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='Play'}
+scrub.oninput=()=>{stop();drawTl()};
+$('#play').onclick=()=>{
+  if(timer) return stop();
+  if(+scrub.value===events.length-1) scrub.value=0;
+  drawTl();$('#play').textContent='Stop';
+  timer=setInterval(()=>{scrub.value=+scrub.value+1;drawTl();if(+scrub.value===events.length-1)stop()},700);
+};
+drawTl();
+$('#exportJson').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({session:'invoice-api',grade:'C',score:70,fence:['src/api/invoices/','tests/invoices/'],events:events.map(([time,event])=>({time,event})),blind_spots:['prisma/client.js: source unknown','background process output','transcript redaction not verified']},null,2)],{type:'application/json'}));
+  a.download='corgi-audit-sample.json';a.click();
+};
+
+/* settings */
+const notes={'Anthropic':'API inputs and outputs are not used for training under the commercial terms.','OpenAI':'API data is not used for training by default. Abuse logs are kept up to 30 days.','Google Gemini':'Warning: on the free tier, Google can use your data to improve products and people can review it. Use a billed key (regional exceptions apply).','Ollama (local)':'Nothing leaves your Mac. Needs memory; on 8 GB it can be slow.'};
+const prov=()=>{const v=$('#provider').value;$('#provNote').textContent=notes[v];$('#keyRow').style.display=v.startsWith('Ollama')?'none':''};
+$('#provider').onchange=prov;prov();
+
+/* tabs, toggles, buttons */
+const nav=$('nav'), tabs=$$('section.tab');
+nav.innerHTML=tabs.map(t=>`<button role="tab" aria-controls="${t.id}" data-go="${t.id}">${t.dataset.name}</button>`).join('');
+tabs.forEach(t=>t.setAttribute('role','tabpanel'));
+const root=document.documentElement;
+function set(k,v){root.dataset[k]=v;requestAnimationFrame(paintPixels);$$(`[data-set=${k}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.val===v))}
+function go(id){if(!tabs.some(t=>t.id===id))id='menubar';tabs.forEach(t=>t.classList.toggle('on',t.id===id));$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===id));history.replaceState(null,'',`#${id},${root.dataset.dir},${root.dataset.theme}`)}
+const [hTab,hDir,hTheme]=location.hash.slice(1).split(',');
+set('dir',hDir||'cozy');set('theme',hTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));go(hTab);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.go) go(b.dataset.go);
+  if(b.dataset.set){set(b.dataset.set,b.dataset.val);go($('section.tab.on').id)}
+  if(b.dataset.say) b.closest('.win').querySelectorAll('.toast').forEach(t=>t.textContent=b.dataset.say);
+  if(b.dataset.fix){const c=checks[+b.dataset.fix];
+    if(c[4]){c[2]=1;$('#diff').textContent='Applied (mockup): '+c[3]}else{c[4]=1;$('#diff').textContent='+ '+c[3]}
+    drawChecks()}
+});
+nav.addEventListener('keydown',e=>{
+  const d={ArrowRight:1,ArrowLeft:-1}[e.key]; if(!d) return;
+  const bs=$$('nav button'), n=bs[(bs.indexOf(document.activeElement)+d+bs.length)%bs.length];
+  n.focus();go(n.dataset.go);
+});
+</script>
+</body>
+</html>

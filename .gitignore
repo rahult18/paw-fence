@@ -1,0 +1,8 @@
+# compiled app
+app/corgi
+# third-party skill installed locally
+.claude/
+skills-lock.json
+# noise
+.DS_Store
+__pycache__/
